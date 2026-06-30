@@ -1,0 +1,59 @@
+                     KOLKATA REAL ESTATE ANALYSIS WORKFLOW
+
+                                    📂
+                              Data Collection
+                              (data.csv Dataset)
+                                     │
+                                     ▼
+                            🧹 Data Cleaning
+                   • Remove Duplicates
+                   • Handle Missing Values
+                   • Standardize Columns
+                   • Convert Data Types
+                                     │
+                                     ▼
+                       ⚙️ Feature Engineering
+                   • Area (Sqft)
+                   • Price (Lakhs)
+                   • BHK Extraction
+                   • Price per Sqft
+                                     │
+                                     ▼
+                  📊 Exploratory Data Analysis (EDA)
+                   • Summary Statistics
+                   • Correlation Analysis
+                   • GroupBy Analysis
+                   • Distribution Analysis
+                                     │
+                                     ▼
+                    ❓ Business Question Analysis
+                   • Costliest Property
+                   • KPI Summary
+                   • Area vs Price
+                   • BHK Analysis
+                   • Property Status Analysis
+                   • Furnishing Analysis
+                   • Top 10 Properties
+                   • Best Value Properties
+                                     │
+                                     ▼
+                    📈 Data Visualization
+                   • Scatter Plot
+                   • Bar Charts
+                   • Histogram
+                   • Tables
+                                     │
+                                     ▼
+                     💡 Business Insights
+                   • Market Trends
+                   • Pricing Patterns
+                   • Value for Money
+                   • Buyer Recommendations
+                                     │
+                                     ▼
+                     📤 Export Results
+                         results.json
+                                     │
+                                     ▼
+                🌐 Interactive Web Dashboard
+                (HTML + CSS + JavaScript + Chart.js)

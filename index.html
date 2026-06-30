@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Kolkata real estate analytics dashboard portfolio project with KPIs, charts, ranked tables and recommendations.">
+    <title>Kolkata Real Estate Market Analysis Dashboard</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="responsive.css">
+</head>
+<body>
+    <a class="skip-link" href="#overview">Skip to dashboard</a>
+
+    <div class="loader" id="loader">
+        <div class="loader-mark">
+            <span></span>
+            <span></span>
+            <span></span>
+        </div>
+        <p>Preparing analytics workspace</p>
+    </div>
+
+    <div class="scroll-progress" id="scrollProgress"></div>
+
+    <aside class="sidebar" id="sidebar">
+        <a class="brand" href="#overview" aria-label="Dashboard home">
+            <span class="brand-icon">KR</span>
+            <span>
+                <strong>Kolkata Estate</strong>
+                <small>Market Analytics</small>
+            </span>
+        </a>
+
+        <nav class="nav-links" aria-label="Dashboard navigation">
+            <a href="#overview" class="nav-link active"><span data-lucide="layout-dashboard"></span>Overview</a>
+            <a href="about.html" class="nav-link"><span data-lucide="sparkles"></span>About</a>
+            <a href="#kpis" class="nav-link"><span data-lucide="activity"></span>KPIs</a>
+            <a href="#insights" class="nav-link"><span data-lucide="lightbulb"></span>Insights</a>
+            <a href="#charts" class="nav-link"><span data-lucide="scatter-chart"></span>Charts</a>
+            <a href="#tables" class="nav-link"><span data-lucide="table-2"></span>Tables</a>
+            <a href="#recommendations" class="nav-link"><span data-lucide="target"></span>Actions</a>
+        </nav>
+
+        <div class="sidebar-card">
+            <span class="status-dot"></span>
+            <p>Interview-ready analytics story with live JSON data binding.</p>
+        </div>
+    </aside>
+
+    <main class="app-shell">
+        <header class="topbar">
+            <button class="icon-button menu-toggle" id="menuToggle" aria-label="Open navigation" aria-controls="sidebar" aria-expanded="false">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+            <div class="topbar-title">
+                <p class="eyebrow">Analytics Portfolio</p>
+                <h1>Kolkata Real Estate Market Analysis</h1>
+            </div>
+            <div class="topbar-actions">
+                <button class="theme-toggle" id="themeToggle" type="button" aria-label="Toggle dark mode">
+                    <span class="toggle-orb"><span data-lucide="moon"></span></span>
+                    <span class="toggle-text">Dark</span>
+                </button>
+                <a class="primary-button" href="#recommendations"><span data-lucide="arrow-down-right"></span>View Strategy</a>
+            </div>
+        </header>
+
+        <section class="hero section-reveal" id="overview">
+            <div class="hero-content">
+                <p class="eyebrow">Power BI inspired static dashboard</p>
+                <h2>Premium analytics view for Kolkata property market decisions.</h2>
+                <p>
+                    A modern responsive dashboard interface for presenting real estate KPIs,
+                    business questions, chart panels, ranked tables and recommendations.
+                </p>
+                <div class="hero-meta">
+                    <span><span data-lucide="database"></span>Data source: Cleaned dataset</span>
+                    <span><span data-lucide="calendar"></span>Updated: July 2026</span>
+                    <span><span data-lucide="briefcase"></span>Developer: Arnab</span>
+                </div>
+            </div>
+            <div class="hero-panel glass-card">
+                <div class="panel-header">
+                    <span><span data-lucide="line-chart"></span>Market Pulse</span>
+                    <strong>Live Layout</strong>
+                </div>
+                <div class="pulse-chart" aria-hidden="true">
+                    <span style="height: 48%"></span>
+                    <span style="height: 72%"></span>
+                    <span style="height: 58%"></span>
+                    <span style="height: 86%"></span>
+                    <span style="height: 66%"></span>
+                    <span style="height: 92%"></span>
+                    <span style="height: 76%"></span>
+                </div>
+                <div class="metric-strip">
+                    <span>Demand</span>
+                    <strong>Premium</strong>
+                </div>
+            </div>
+        </section>
+
+        <section class="kpi-grid section-reveal" id="kpis" aria-label="KPI cards">
+            <article class="kpi-card glass-card">
+                <span class="kpi-icon"><span data-lucide="building-2"></span></span>
+                <p>Total Properties</p>
+                <strong id="totalProperties">Loading</strong>
+                <small>Listings analyzed</small>
+            </article>
+            <article class="kpi-card glass-card">
+                <span class="kpi-icon"><span data-lucide="indian-rupee"></span></span>
+                <p>Average Price</p>
+                <strong id="averagePrice">Loading</strong>
+                <small>Mean selling price</small>
+            </article>
+            <article class="kpi-card glass-card">
+                <span class="kpi-icon"><span data-lucide="ruler"></span></span>
+                <p>Average Area</p>
+                <strong id="averageArea">Loading</strong>
+                <small>Typical property size</small>
+            </article>
+            <article class="kpi-card glass-card">
+                <span class="kpi-icon"><span data-lucide="bed-double"></span></span>
+                <p>Average BHK</p>
+                <strong id="averageBhk">Loading</strong>
+                <small>Residential configuration</small>
+            </article>
+        </section>
+
+        <section class="section-block section-reveal" id="insights">
+            <div class="section-heading">
+                <p class="eyebrow">Business Questions</p>
+                <h2>Insight cards prepared for analysis results.</h2>
+            </div>
+            <div class="question-grid">
+                <article class="question-card glass-card costliest-card">
+                    <span><span data-lucide="indian-rupee"></span>Q1</span>
+                    <h3>Which is the costliest property?</h3>
+                    <p id="costliestName">Loading costliest property...</p>
+                    <dl class="detail-list" id="costliestDetails"></dl>
+                </article>
+                <article class="question-card glass-card">
+                    <span><span data-lucide="gauge"></span>Q2</span>
+                    <h3>What are the average market KPIs?</h3>
+                    <p id="summaryCopy">Loading KPI summary...</p>
+                </article>
+                <article class="question-card glass-card">
+                    <span><span data-lucide="move-up-right"></span>Q3</span>
+                    <h3>How does area influence price?</h3>
+                    <p>Scatter plot panel for comparing sqft against property price.</p>
+                </article>
+                <article class="question-card glass-card">
+                    <span><span data-lucide="bar-chart-3"></span>Q4</span>
+                    <h3>Which BHK has higher selling price?</h3>
+                    <p>Interactive bar chart area reserved for BHK-wise comparison.</p>
+                </article>
+            </div>
+        </section>
+
+        <section class="section-block section-reveal" id="charts">
+            <div class="section-heading">
+                <p class="eyebrow">Visual Analytics</p>
+                <h2>Interactive charts powered by results.json.</h2>
+            </div>
+            <div class="chart-grid">
+                <article class="chart-card glass-card large">
+                    <div class="card-title">
+                        <h3>Area vs Price</h3>
+                        <span>Scatter Plot</span>
+                    </div>
+                    <div class="chart-frame chart-frame-large">
+                        <canvas id="areaPriceChart" aria-label="Area versus price scatter plot"></canvas>
+                    </div>
+                </article>
+                <article class="chart-card glass-card">
+                    <div class="card-title">
+                        <h3>Average Price by BHK</h3>
+                        <span>Bar Chart</span>
+                    </div>
+                    <div class="chart-frame">
+                        <canvas id="bhkPriceChart" aria-label="Average price by BHK bar chart"></canvas>
+                    </div>
+                </article>
+                <article class="chart-card glass-card">
+                    <div class="card-title">
+                        <h3>Average Price by Status</h3>
+                        <span>Bar Chart</span>
+                    </div>
+                    <div class="chart-frame">
+                        <canvas id="statusPriceChart" aria-label="Average price by property status bar chart"></canvas>
+                    </div>
+                </article>
+                <article class="chart-card glass-card">
+                    <div class="card-title">
+                        <h3>Price Distribution</h3>
+                        <span>Histogram</span>
+                    </div>
+                    <div class="chart-frame">
+                        <canvas id="priceDistributionChart" aria-label="Property price distribution histogram"></canvas>
+                    </div>
+                </article>
+            </div>
+        </section>
+
+        <section class="section-block section-reveal" id="tables">
+            <div class="section-heading">
+                <p class="eyebrow">Ranked Tables</p>
+                <h2>Modern table layouts for property lists.</h2>
+            </div>
+            <div class="table-tools glass-card">
+                <label for="tableSearch"><span data-lucide="search"></span>Search properties</label>
+                <input id="tableSearch" type="search" placeholder="Search table preview..." autocomplete="off">
+            </div>
+            <div class="table-grid">
+                <article class="table-card glass-card">
+                    <div class="card-title">
+                        <h3>Average Property Price by Furnishing</h3>
+                        <span>Summary</span>
+                    </div>
+                    <div class="table-wrap">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Furnishing</th>
+                                    <th>Avg Price</th>
+                                    <th>Avg Area</th>
+                                    <th>Count</th>
+                                </tr>
+                            </thead>
+                            <tbody id="furnishingTableBody">
+                                <tr><td colspan="4">Loading furnishing summary...</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </article>
+                <article class="table-card glass-card">
+                    <div class="card-title">
+                        <h3>Top 10 Costliest Properties</h3>
+                        <span>Ranked</span>
+                    </div>
+                    <div class="table-wrap">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Property</th>
+                                    <th>Price</th>
+                                    <th>Area</th>
+                                    <th>Status</th>
+                                </tr>
+                            </thead>
+                            <tbody id="topCostliestTableBody">
+                                <tr><td colspan="4">Loading top properties...</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </article>
+                <article class="table-card glass-card">
+                    <div class="card-title">
+                        <h3>Best Value Properties</h3>
+                        <span>Price / sqft</span>
+                    </div>
+                    <div class="table-wrap">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Property</th>
+                                    <th>Price</th>
+                                    <th>Area</th>
+                                    <th>Price / sqft</th>
+                                </tr>
+                            </thead>
+                            <tbody id="bestValueTableBody">
+                                <tr><td colspan="4">Loading best value properties...</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </article>
+            </div>
+        </section>
+
+        <section class="section-block section-reveal" id="recommendations">
+            <div class="section-heading">
+                <p class="eyebrow">Decision Layer</p>
+                <h2>Recommendation cards for portfolio storytelling.</h2>
+            </div>
+            <div class="recommendation-grid" id="recommendationCards">
+                <article class="recommend-card glass-card">
+                    <span>Loading</span>
+                    <h3>Business recommendations</h3>
+                    <p>Loading recommendations from results.json...</p>
+                </article>
+            </div>
+        </section>
+
+        <footer class="footer">
+            <p>Designed and developed by Arnab</p>
+            <div>
+                <a href="#" aria-label="GitHub profile">GitHub</a>
+                <a href="#" aria-label="LinkedIn profile">LinkedIn</a>
+            </div>
+        </footer>
+    </main>
+
+    <button class="back-to-top" id="backToTop" type="button" aria-label="Back to top"><span data-lucide="arrow-up"></span></button>
+
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script src="app.js"></script>
+    <script src="loadData.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="charts.js"></script>
+</body>
+</html>
